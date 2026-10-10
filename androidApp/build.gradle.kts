@@ -252,7 +252,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.mahaveer86619.metrolist"
         minSdk = 24
         targetSdk = 37
         versionCode = 155
@@ -407,6 +407,19 @@ androidComponents {
         variant.sources.res?.addGeneratedSourceDirectory(generateAndroidStrings, GenerateAndroidStringsTask::outputDirectory)
         variant.instrumentation.transformClassesWith(NavDisplayZIndexFallback::class.java, InstrumentationScope.ALL) {}
         variant.instrumentation.setAsmFramesComputationMode(FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS)
+    }
+}
+
+// Fork release revision, applied per variant so upstream version bumps rebase without conflicts.
+val forkRevision = 1
+androidComponents {
+    onVariants { variant ->
+        variant.outputs.forEach { output ->
+            val upstreamCode = output.versionCode.get() ?: 0
+            val upstreamName = output.versionName.get()
+            output.versionCode.set(upstreamCode * 100 + forkRevision)
+            output.versionName.set("$upstreamName-m$forkRevision")
+        }
     }
 }
 
