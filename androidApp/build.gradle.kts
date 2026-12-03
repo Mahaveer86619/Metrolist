@@ -322,7 +322,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "@string/app_name"
+            manifestPlaceholders["appLabel"] = "Metrolist M"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -339,7 +339,7 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "@string/app_name_debug"
+            manifestPlaceholders["appLabel"] = "Metrolist M Debug"
         }
     }
 
