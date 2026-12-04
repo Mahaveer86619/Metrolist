@@ -62,6 +62,7 @@ import com.metrolist.android.extensions.findActivity
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
+import com.metrolist.android.update.MiniPcUpdateCard
 import com.metrolist.android.update.PrivilegedAccess
 import com.metrolist.android.update.UpdateFailure
 import com.metrolist.android.update.UpdateInstallMethod
@@ -221,6 +222,7 @@ fun UpdatesScreen(
         title = stringResource(Res.string.updates_title),
         onNavigateBack = onNavigateBack,
     ) {
+        MiniPcUpdateCard()
         SettingsSubScreenGroup(items = listOf(statusItem(state, onOpenDetails)))
 
         SettingsSubScreenGroup(
