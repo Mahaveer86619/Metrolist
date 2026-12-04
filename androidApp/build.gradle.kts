@@ -25,6 +25,7 @@ import org.objectweb.asm.Opcodes
 import org.w3c.dom.Element
 import org.w3c.dom.Node
 import java.util.Locale
+import java.util.Properties
 import java.util.zip.ZipFile
 import javax.xml.parsers.DocumentBuilderFactory
 import javax.xml.transform.TransformerFactory
@@ -264,7 +265,7 @@ android {
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
         buildConfigField("Boolean", "UPDATER_ENABLED", "true")
         // Self-hosted update service: env var first, then local.properties, else blank (feature hidden).
-        val localProps = java.util.Properties().apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
+        val localProps = Properties().apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) } }
         fun miniPcSetting(env: String, prop: String) = (System.getenv(env)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(prop) ?: "").trim()
         buildConfigField("String", "MINIPC_UPDATE_URL", "\"${miniPcSetting("MINIPC_UPDATE_URL", "minipc.update.url")}\"")
         buildConfigField("String", "MINIPC_UPDATE_TOKEN", "\"${miniPcSetting("MINIPC_UPDATE_TOKEN", "minipc.update.token")}\"")
