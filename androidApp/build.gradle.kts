@@ -263,6 +263,12 @@ android {
 
         buildConfigField("Long", "DISCORD_APP_ID", "1447278780795064401L")
         buildConfigField("Boolean", "UPDATER_ENABLED", "true")
+        // Self-hosted update service: env var first, then local.properties, else blank (feature hidden).
+        val localProps = java.util.Properties().apply { rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use(::load) }
+        fun miniPcSetting(env: String, prop: String) = (System.getenv(env)?.takeIf { it.isNotBlank() } ?: localProps.getProperty(prop) ?: "").trim()
+        buildConfigField("String", "MINIPC_UPDATE_URL", "\"${miniPcSetting("MINIPC_UPDATE_URL", "minipc.update.url")}\"")
+        buildConfigField("String", "MINIPC_UPDATE_TOKEN", "\"${miniPcSetting("MINIPC_UPDATE_TOKEN", "minipc.update.token")}\"")
+        buildConfigField("String", "UPSTREAM_TAG", "\"${miniPcSetting("UPSTREAM_TAG", "upstream.tag")}\"")
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 

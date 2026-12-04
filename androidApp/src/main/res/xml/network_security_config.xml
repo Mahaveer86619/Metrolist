@@ -5,4 +5,9 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
+    <!-- Self-hosted update service on the tailnet; cleartext is allowed for these hosts only. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">inbound-dabba</domain>
+        <domain includeSubdomains="false">100.118.241.124</domain>
+    </domain-config>
 </network-security-config>

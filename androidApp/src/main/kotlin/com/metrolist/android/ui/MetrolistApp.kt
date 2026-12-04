@@ -237,6 +237,7 @@ import com.metrolist.android.ui.utils.resetHeightOffset
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
+import com.metrolist.android.update.MiniPcUpdate
 import com.metrolist.android.utils.isAndroidAutomotive
 import com.metrolist.android.utils.isAndroidTv
 import com.metrolist.android.utils.startActivitySafely
@@ -634,6 +635,13 @@ fun MetrolistApp(
             while (true) {
                 delay(1.hours)
                 if (Settings.shared.checkForUpdates) AppUpdateManager.checkAtStartup(context, networkEnabled = true)
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            while (true) {
+                MiniPcUpdate.poll(context, notify = Settings.shared.updateNotifications)
+                delay(1.hours)
             }
         }
 

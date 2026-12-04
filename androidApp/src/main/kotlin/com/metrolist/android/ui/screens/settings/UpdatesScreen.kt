@@ -60,6 +60,7 @@ import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.update.AppUpdateManager
 import com.metrolist.android.update.AppUpdateState
 import com.metrolist.android.update.GitHubRelease
+import com.metrolist.android.update.MiniPcUpdateCard
 import com.metrolist.android.update.UpdateFailure
 import com.metrolist.android.update.formatReleaseAge
 import com.metrolist.shared.generated.resources.Res
@@ -188,6 +189,7 @@ fun UpdatesScreen(
         title = stringResource(Res.string.updates_title),
         onNavigateBack = onNavigateBack,
     ) {
+        MiniPcUpdateCard()
         SettingsSubScreenGroup(items = listOf(statusItem(state, onOpenDetails)))
 
         SettingsSubScreenGroup(
